@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A New Year Surprise For You ✨</title>
+  <meta name="description" content="A romantic New Year's Eve surprise with fireworks, a love letter, and shared memories." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+  <!-- Gift Cover Overlay -->
+  <div id="cover-overlay" class="cover-overlay" role="dialog" aria-modal="true" aria-label="Open your surprise">
+    <div class="cover-card">
+      <div id="cover-badge" class="cover-badge">December 31, 2026</div>
+      <h1 class="cover-title">For You, <span id="cover-name">My Love</span></h1>
+      <p id="cover-subtitle" class="cover-subtitle">
+        A little sky full of fireworks, made just for you ✨
+      </p>
+      <button id="open-surprise-btn" class="btn-primary pulse-glow">
+        <span>Open Your Surprise</span>
+        <span class="sparkle-icon">✨</span>
+      </button>
+      <p class="cover-hint">Tap anywhere after opening to launch more fireworks</p>
+    </div>
+  </div>
+
+  <!-- Top Controls -->
+  <header class="top-bar">
+    <div id="brand-pill" class="brand-pill">2026 → 2027</div>
+    <div class="top-actions">
+      <button id="firework-burst-btn" class="btn-glass" title="Launch fireworks">
+        🎆 Fireworks
+      </button>
+      <button id="sound-toggle-btn" class="btn-glass" aria-pressed="true" title="Toggle gentle chime sound">
+        🔊 Sound On
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="main-content is-hidden">
+    <!-- Hero Section -->
+    <section class="hero section">
+      <p id="hero-eyebrow" class="eyebrow">Goodbye 2026 • Welcome 2027</p>
+      <h1 class="hero-title">
+        <span id="hero-title-prefix">Happy New Year’s Eve,</span><br />
+        <span id="hero-name" class="name-highlight">My Love</span>
+      </h1>
+      <p id="hero-subtitle" class="hero-subtitle"></p>
+
+      <!-- Dual Timezone Connection Card -->
+      <div class="connection-card glass-panel">
+        <div class="location-box">
+          <div id="person-a-label" class="flag-label">💖 Me</div>
+          <div id="person-a-time" class="live-clock">--:--:--</div>
+          <div id="person-a-date" class="live-date">--</div>
+        </div>
+
+        <div class="heart-bridge" aria-hidden="true">
+          <div class="bridge-line"></div>
+          <div class="bridge-heart">❤️</div>
+          <div class="bridge-caption">One Sky</div>
+        </div>
+
+        <div class="location-box">
+          <div id="person-b-label" class="flag-label">🌹 You</div>
+          <div id="person-b-time" class="live-clock">--:--:--</div>
+          <div id="person-b-date" class="live-date">--</div>
+        </div>
+      </div>
+
+      <div id="countdown-banner" class="countdown-banner">
+        Loading New Year countdown...
+      </div>
+    </section>
+
+    <!-- Love Letter Section -->
+    <section class="letter-section section">
+      <article class="letter-card glass-panel">
+        <div class="letter-header">
+          <span id="letter-tag" class="letter-tag">A Letter From My Heart</span>
+          <h2 id="letter-greeting">My Dearest Girl,</h2>
+        </div>
+
+        <div id="letter-body" class="letter-body"></div>
+
+        <div class="letter-footer">
+          <div id="letter-signature" class="signature">Forever yours,</div>
+          <div id="letter-signature-sub" class="signature-sub">With all my love 💕</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Our Movie Nights Section -->
+    <section id="movies-section" class="movies-section section">
+      <div class="section-heading">
+        <p id="movie-eyebrow" class="eyebrow"></p>
+        <h2 id="movie-heading"></h2>
+        <p id="movie-subheading" class="section-desc"></p>
+      </div>
+
+      <div class="movie-spotlight glass-panel">
+        <div id="movie-badge" class="movie-badge"></div>
+        <h3 id="movie-title" class="movie-title"></h3>
+        <p id="movie-note" class="movie-note"></p>
+        <div class="movie-meta">
+          <span id="movie-tag" class="meta-pill"></span>
+          <a id="movie-link" class="meta-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Song Section -->
+    <section id="song-section" class="song-section section">
+      <div class="song-card glass-panel">
+        <div class="song-icon" aria-hidden="true">🎵</div>
+        <div class="song-info">
+          <div id="song-badge" class="movie-badge">Our Song</div>
+          <h3 id="song-title" class="song-title"></h3>
+          <p id="song-artist" class="song-artist"></p>
+          <p id="song-note" class="song-note"></p>
+          <a id="song-link-btn" class="btn-primary song-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <span>▶ Listen on YouTube</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dreams Section -->
+    <section class="dreams-section section">
+      <div class="section-heading">
+        <p id="dreams-eyebrow" class="eyebrow"></p>
+        <h2 id="dreams-heading"></h2>
+        <p id="dreams-subheading" class="section-desc"></p>
+      </div>
+
+      <div id="dreams-grid" class="dreams-grid"></div>
+    </section>
+
+    <!-- Grand Finale Section -->
+    <section class="finale-section section">
+      <div class="finale-card glass-panel">
+        <h2 id="finale-heading"></h2>
+        <p id="finale-text"></p>
+        <button id="grand-finale-btn" class="btn-primary">
+          <span id="finale-btn-label">Celebrate Together</span>
+          <span>💖</span>
+        </button>
+        <p id="wish-toast" class="wish-toast" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
